@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GARAAAJ — Three honest quotes for every car repair in the UAE</title>
+<meta name="description" content="Describe the problem once. Three rated UAE garages compete with structured quotes — parts, labour, tier and warranty split out — before anyone touches your car. Free to request. Book a verified garage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --asphalt:#15191F; --ink:#23272F; --chalk:#F4F5F2; --white:#FFFFFF;
+  --amber:#F2A21B; --amber-d:#D88E0E; --amber-bg:#FDF3E0;
+  --green:#169B62; --green-bg:#E7F4EE;
+  --red:#DD4733; --red-bg:#FBEDEB;
+  --steel:#6A7280; --line:#E2E4DF;
+  --r:16px; --shadow:0 14px 40px rgba(21,25,31,.08); --shadow-sm:0 4px 16px rgba(21,25,31,.05);
+  --disp:'Archivo',sans-serif; --body:'Inter',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--chalk);color:var(--asphalt);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+section{padding:74px 0}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--amber-d);margin-bottom:14px}
+h2{font:800 clamp(28px,4.4vw,46px)/1.04 var(--disp);font-stretch:88%;letter-spacing:-.02em}
+.lead{color:var(--steel);font-size:16px;max-width:44ch;margin-top:12px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* mark */
+.mark{display:inline-grid;place-items:center;background:var(--asphalt);border-radius:23.3%;position:relative;flex:none}
+.mark .bars{display:flex;flex-direction:column;align-items:flex-start;gap:12%;transform:skewX(-8deg);width:58%;height:54%;justify-content:space-between}
+.mark .bars i{display:block;height:21%;border-radius:99px}
+.mark .bars i:nth-child(1){width:48%;background:var(--chalk)}
+.mark .bars i:nth-child(2){width:74%;background:var(--amber)}
+.mark .bars i:nth-child(3){width:100%;background:var(--green)}
+.wm{font:900 1em/1 var(--disp);font-stretch:80%;letter-spacing:-.015em;display:inline-block}
+.wm .aa{color:var(--amber)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:12px;font:700 14.5px var(--body);padding:14px 24px;transition:transform .12s,background .15s,box-shadow .15s}
+.btn-amber{background:var(--amber);color:var(--asphalt)}
+.btn-amber:hover{background:var(--amber-d);transform:translateY(-2px);box-shadow:0 8px 20px rgba(216,142,14,.3)}
+.btn-ghost{background:transparent;border:2px solid var(--asphalt);color:var(--asphalt)}
+.btn-ghost:hover{background:var(--asphalt);color:var(--chalk)}
+.btn-ink{background:var(--asphalt);color:var(--chalk)}.btn-ink:hover{background:#000}
+
+/* nav */
+nav{position:sticky;top:0;z-index:60;background:rgba(244,245,242,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px}.logo .mark{width:30px;height:30px}.logo b{font:900 22px/1 var(--disp);font-stretch:80%}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a:not(.btn){font:600 14px var(--body);color:var(--ink)}.nav-links a:not(.btn):hover{color:var(--amber-d)}
+@media(max-width:820px){.nav-links a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:64px 0 64px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+h1{font:900 clamp(40px,6vw,72px)/0.96 var(--disp);font-stretch:82%;letter-spacing:-.03em}
+h1 .hl{color:var(--amber-d)}
+.hero .sub{margin:22px 0 28px;font-size:18px;color:#3a3f47;max-width:42ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.metrics{display:flex;gap:0;margin-top:36px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);max-width:440px}
+.metrics .m{flex:1;padding:16px 14px;text-align:center;border-right:1px solid var(--line)}
+.metrics .m:last-child{border-right:none}
+.metrics b{display:block;font:700 24px var(--mono);letter-spacing:-.02em;line-height:1}
+.metrics span{font-size:11px;color:var(--steel);margin-top:5px;display:block}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px}.hero{padding:44px 0}}
+
+/* sim widget */
+.sim{background:var(--white);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.sim-head{background:var(--asphalt);color:var(--chalk);padding:15px 22px;display:flex;justify-content:space-between;align-items:center}
+.sim-head b{font:700 12px var(--mono);letter-spacing:.1em}
+.sim-head .live{font:600 11px var(--mono);color:var(--amber);display:flex;align-items:center;gap:7px}
+.sim-head .live .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+.sim-body{padding:22px}
+.f-label{display:block;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin:15px 0 7px}.f-label:first-child{margin-top:0}
+select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;font:500 14.5px var(--body);background:#fff;color:var(--asphalt)}
+select:focus{border-color:var(--amber);outline:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:600 13px var(--body);color:#3a3f47;transition:.15s}
+.chip[aria-pressed="true"]{background:var(--amber-bg);color:var(--amber-d);border-color:var(--amber)}
+.sim .btn-amber{width:100%;margin-top:22px;padding:15px}
+.sim-note{margin-top:11px;font:500 12px var(--mono);color:var(--steel);text-align:center}
+.scan{display:none;padding:46px 22px;text-align:center}
+.scan .smark{width:62px;height:62px;margin:0 auto 18px}
+.scan .smark .bars i{animation:rise 1.4s ease-in-out infinite}
+.scan .smark .bars i:nth-child(2){animation-delay:.16s}.scan .smark .bars i:nth-child(3){animation-delay:.32s}
+@keyframes rise{0%,100%{transform:translateY(0);opacity:1}40%{transform:translateY(7px);opacity:.3}}
+.scan p{font:600 14px var(--mono);color:var(--steel)}
+.quotes{display:none;padding:20px}
+.q-head{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber-d);margin-bottom:14px;text-align:center}
+.qcard{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:11px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .5s,transform .5s,border-color .2s;background:#fff}
+.qcard.show{opacity:1;transform:none}
+.qcard.best{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.qcard .gname{font:800 16px var(--disp)}
+.qcard .gmeta{font:500 11px var(--mono);color:var(--steel);margin-top:5px}
+.qcard .price{font:700 20px var(--mono);text-align:right;white-space:nowrap}
+.qcard.best .price{color:var(--green)}
+.q-tag{display:inline-block;font:700 9px var(--mono);letter-spacing:.06em;background:var(--green-bg);color:var(--green);border-radius:5px;padding:3px 7px;margin-left:7px;vertical-align:2px}
+.q-split{font:500 11px var(--mono);color:var(--steel);margin-top:6px;background:var(--chalk);border-radius:7px;padding:5px 9px;display:inline-block}
+.q-accept{border:none;background:var(--asphalt);color:var(--chalk);border-radius:9px;font:700 12px var(--body);padding:9px 16px;margin-top:9px}
+.q-accept:hover{background:var(--amber);color:var(--asphalt)}
+.done{display:none;padding:34px 24px;text-align:center}
+.done .tick{width:56px;height:56px;border-radius:50%;background:var(--green-bg);color:var(--green);font-size:27px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.done .verified{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);color:var(--green);background:var(--green-bg);border-radius:99px;padding:5px 12px;margin-bottom:10px}
+.done h3{font:800 22px var(--disp);margin-bottom:6px}
+.done p{font-size:13px;color:var(--steel);max-width:36ch;margin:0 auto 6px}
+.done .save{font:700 17px var(--mono);color:var(--green);margin:13px 0 18px}
+.linkish{background:none;border:none;font:600 13px var(--body);color:var(--steel);text-decoration:underline;margin-top:12px}
+
+/* JOURNEY RAIL */
+.rail{position:relative;margin-top:54px}
+.rail-line{position:absolute;top:34px;left:8%;right:8%;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.rail-line span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));transition:width 1.4s ease .2s}
+.rail.in .rail-line span{width:100%}
+.rail-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.node{text-align:center}
+.node .dot{width:68px;height:68px;border-radius:20px;background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);margin:0 auto 16px;display:grid;place-items:center;position:relative;z-index:2}
+.node .dot .mk{width:34px;height:34px}
+.node .step{font:700 10px var(--mono);letter-spacing:.16em;color:var(--amber-d);text-transform:uppercase}
+.node h3{font:800 17px var(--disp);margin:7px 0 5px}
+.node p{font-size:12.5px;color:var(--steel);max-width:18ch;margin:0 auto}
+@media(max-width:760px){.rail-grid{grid-template-columns:1fr 1fr;gap:30px 18px}.rail-line{display:none}}
+
+/* PRICE GAP METER */
+.gap{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gap-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+.meter{display:flex;flex-direction:column;gap:18px}
+.bar-row .blab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.bar-row .blab .t{font:700 13px var(--disp)}
+.bar-row .blab .v{font:700 17px var(--mono)}
+.bar{height:34px;border-radius:9px;background:var(--chalk);overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:9px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.bar.dealer span{background:var(--red)}
+.bar.fair span{background:var(--green)}
+.gap.in .bar.dealer span{width:100%}
+.gap.in .bar.fair span{width:46%}
+.kept{margin-top:6px;background:var(--green-bg);border:1px solid var(--green);border-radius:14px;padding:18px 22px;text-align:center}
+.kept b{font:800 38px var(--mono);color:var(--green);display:block;line-height:1;letter-spacing:-.02em}
+.kept span{font-size:12px;color:#0f6b44;font-weight:600}
+.gap-note{font:500 11px var(--mono);color:var(--steel);text-align:center;margin-top:14px}
+@media(max-width:760px){.gap-grid{grid-template-columns:1fr;gap:34px}}
+
+/* ANATOMY */
+.anat-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;margin-top:34px}
+.ticket{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.ticket-head{background:var(--chalk);border-bottom:1px solid var(--line);padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+.ticket-head .gn{font:800 16px var(--disp)}.ticket-head .gr{font:600 11px var(--mono);color:var(--steel)}
+.trow{display:flex;justify-content:space-between;align-items:flex-start;padding:13px 20px;border-bottom:1px dashed var(--line);font-size:13.5px;position:relative}
+.trow .lab b{display:block;font:700 13.5px var(--body)}
+.trow .lab small{color:var(--steel);font-size:11px}
+.trow .val{font:700 14px var(--mono);white-space:nowrap}
+.trow .pin{position:absolute;left:-10px;top:50%;transform:transl(-100%,-50%);transform:translateY(-50%) translateX(-100%);font:700 9px var(--mono);letter-spacing:.08em;background:var(--amber);color:var(--asphalt);padding:3px 8px;border-radius:6px;white-space:nowrap;display:none}
+.tier{display:inline-block;font:600 9.5px var(--mono);background:var(--amber-bg);color:var(--amber-d);border-radius:5px;padding:2px 7px;margin-top:4px}
+.trow.total{background:var(--green-bg)}.trow.total .val{color:var(--green);font-size:18px}
+.anat-tags{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tag{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:var(--shadow-sm)}
+.tag .ic{width:34px;height:34px;border-radius:9px;background:var(--amber-bg);color:var(--amber-d);display:grid;place-items:center;font:700 14px var(--mono);margin-bottom:10px}
+.tag b{font:800 14px var(--disp);display:block}
+.tag span{font-size:12px;color:var(--steel)}
+@media(max-width:760px){.anat-grid{grid-template-columns:1fr;gap:30px}}
+
+/* TRUST */
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.tcard{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow-sm)}
+.tcard .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;margin-bottom:14px}
+.tcard h3{font:800 17px var(--disp);margin-bottom:6px}
+.tcard p{font-size:13px;color:var(--steel)}
+@media(max-width:760px){.trust-grid{grid-template-columns:1fr}}
+
+/* PRICE INDEX */
+.idx-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;align-items:center}
+table{width:100%;border-collapse:collapse;font:600 13px var(--mono);background:var(--white);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm)}
+th{background:var(--asphalt);color:var(--chalk);text-align:left;padding:12px 14px;font:600 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+td{padding:12px 14px;border-bottom:1px solid var(--line)}
+td.fair{color:var(--green)}td.dealer{color:var(--red)}
+tr:last-child td{border-bottom:none}
+@media(max-width:760px){.idx-grid{grid-template-columns:1fr;gap:28px}}
+
+/* FINAL */
+.final{text-align:center}
+.final .mark{width:54px;height:54px;margin:0 auto 22px}
+.final h2{margin-bottom:22px}
+.disclaimer{font:500 11px var(--mono);color:var(--steel);text-align:center;margin-top:26px;max-width:74ch;margin-left:auto;margin-right:auto;opacity:.85;line-height:1.6}
+footer{background:var(--white);border-top:1px solid var(--line);padding:30px 0}
+.foot-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:500 12px var(--mono);color:var(--steel);align-items:center}
+.foot-in .fl{display:flex;align-items:center;gap:9px}.foot-in .fl .mark{width:22px;height:22px}
+
+/* modal */
+.modal-bg{position:fixed;inset:0;background:rgba(21,25,31,.4);display:none;align-items:center;justify-content:center;z-index:90;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:var(--white);border-radius:18px;max-width:430px;width:100%;padding:30px;position:relative;box-shadow:var(--shadow)}
+.modal h3{font:800 21px var(--disp);margin-bottom:4px}.modal .msub{font-size:13px;color:var(--steel);margin-bottom:14px}
+.modal .x{position:absolute;top:14px;right:14px;border:none;background:var(--chalk);border-radius:8px;width:34px;height:34px;font-size:15px}
+.modal .btn-amber{width:100%;margin-top:18px}
+.modal .ok{display:none;text-align:center;padding:6px 0}
+.modal .ok .tick{width:50px;height:50px;border-radius:50%;background:var(--green-bg);color:var(--green);font-size:24px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="GARAAAJ home">
+      <span class="mark" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span></span>
+      <b>GAR<span class="aa" style="color:var(--amber)">AAA</span>J</b>
+    </a>
+    <div class="nav-links">
+      <a href="#journey">Journey</a>
+      <a href="#quote">What's in a quote</a>
+      <a href="#trust">Trust</a>
+      <a href="#index">Price Index</a>
+      <a class="btn btn-amber" href="#get">Get 3 quotes</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO + LIVE DEMO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="rv in">
+      <p class="eyebrow">UAE car repair, finally comparable</p>
+      <h1>Three garages quote.<br><span class="hl">You choose.</span></h1>
+      <p class="sub">One request. Three structured quotes. Nobody touches your car until you've picked.</p>
+      <div class="hero-cta">
+        <a class="btn btn-amber" href="#get">Get my 3 free quotes</a>
+        <a class="btn btn-ghost" href="#journey">How it works</a>
+      </div>
+      <div class="metrics">
+        <div class="m"><b>3</b><span>competing quotes</span></div>
+        <div class="m"><b>AED 0</b><span>to request</span></div>
+        <div class="m"><b>✓</b><span>verified garages</span></div>
+      </div>
+    </div>
+
+    <div class="sim rv in d1" id="get" aria-label="Request a repair, compare quotes">
+      <div class="sim-head"><b>NEW REPAIR REQUEST</b><span class="live"><span class="dot"></span>LIVE DEMO</span></div>
+      <form class="sim-body" id="simForm">
+        <label class="f-label" for="car">Your car</label>
+        <select id="car" required>
+          <option value="">Select make &amp; model</option>
+          <option>Toyota Land Cruiser</option><option>Nissan Patrol</option><option>Jeep Grand Cherokee</option>
+          <option>Toyota Camry</option><option>Mitsubishi Pajero</option><option>BMW 5 Series</option>
+          <option>Hyundai Tucson</option><option>Ford Explorer</option><option>Other</option>
+        </select>
+        <label class="f-label" for="emirate">Where is it?</label>
+        <select id="emirate" required>
+          <option value="">Select emirate</option>
+          <option>Dubai</option><option>Sharjah</option><option>Ajman</option>
+          <option>Abu Dhabi</option><option>Ras Al Khaimah</option><option>Fujairah / UAQ</option>
+        </select>
+        <span class="f-label">What's wrong?</span>
+        <div class="chips" id="issues" role="group" aria-label="Issue type">
+          <button type="button" class="chip" aria-pressed="false">AC</button>
+          <button type="button" class="chip" aria-pressed="false">Brakes</button>
+          <button type="button" class="chip" aria-pressed="false">Warning light</button>
+          <button type="button" class="chip" aria-pressed="false">Suspension</button>
+          <button type="button" class="chip" aria-pressed="false">Oil leak</button>
+          <button type="button" class="chip" aria-pressed="false">Other</button>
+        </div>
+        <button class="btn btn-amber" type="submit">Get my 3 quotes</button>
+        <p class="sim-note">Free · masked until you accept</p>
+      </form>
+      <div class="scan" id="scan" role="status" aria-live="polite">
+        <span class="mark smark" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span></span>
+        <p id="scanText">Pinging rated garages…</p>
+      </div>
+      <div class="quotes" id="quotes">
+        <p class="q-head">3 quotes in · masked until you accept</p>
+        <div id="qList"></div>
+        <div style="text-align:center"><button class="linkish" type="button" onclick="resetSim()">New request</button></div>
+      </div>
+      <div class="done" id="done">
+        <div class="tick">✓</div>
+        <span class="verified">✓ VERIFIED GARAGE</span>
+        <h3 id="doneTitle"></h3>
+        <p id="doneSub"></p>
+        <p class="save" id="doneSave"></p>
+        <button class="btn btn-ink" id="bookBtn">Confirm booking</button>
+        <br><button class="linkish" type="button" onclick="resetSim()">New request</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- JOURNEY RAIL -->
+<section id="journey">
+  <div class="wrap">
+    <p class="eyebrow rv">The journey</p>
+    <h2 class="rv">Problem to booked, in four moves.</h2>
+    <div class="rail" id="rail">
+      <div class="rail-line"><span></span></div>
+      <div class="rail-grid">
+        <div class="node rv"><div class="dot"><span class="mark mk"><span class="bars"><i></i><i></i><i></i></span></span></div><span class="step">01</span><h3>Describe it</h3><p>Car, area, issue. 2 minutes.</p></div>
+        <div class="node rv d1"><div class="dot"><span class="mark mk"><span class="bars"><i></i><i></i><i></i></span></span></div><span class="step">02</span><h3>3 garages bid</h3><p>Rated, nearby, masked.</p></div>
+        <div class="node rv d2"><div class="dot"><span class="mark mk"><span class="bars"><i></i><i></i><i></i></span></span></div><span class="step">03</span><h3>Compare</h3><p>Parts · labour · warranty.</p></div>
+        <div class="node rv d3"><div class="dot"><span class="mark mk"><span class="bars"><i></i><i></i><i></i></span></span></div><span class="step">04</span><h3>Book verified</h3><p>Garage revealed. Done.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE GAP METER -->
+<section class="gap" id="gap">
+  <div class="wrap gap-grid">
+    <div class="rv">
+      <p class="eyebrow">Why it matters</p>
+      <h2>The price you'd never have seen.</h2>
+      <p class="lead">Same repair. Two quotes. One was always there, just invisible until now.</p>
+    </div>
+    <div class="rv d1">
+      <div class="meter">
+        <div class="bar-row">
+          <div class="blab"><span class="t">Dealer quote</span><span class="v" style="color:var(--red)">AED 13,000</span></div>
+          <div class="bar dealer"><span></span></div>
+        </div>
+        <div class="bar-row">
+          <div class="blab"><span class="t">Rated independent · via GARAAAJ</span><span class="v" style="color:var(--green)">AED 6,000</span></div>
+          <div class="bar fair"><span></span></div>
+        </div>
+        <div class="kept"><b id="keptNum">AED 0</b><span>kept in your pocket · illustrative example</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANATOMY OF A QUOTE -->
+<section id="quote">
+  <div class="wrap">
+    <p class="eyebrow rv">Inside every quote</p>
+    <h2 class="rv">Never a single mystery number.</h2>
+    <div class="anat-grid">
+      <div class="ticket rv" aria-label="Example structured quote">
+        <div class="ticket-head"><span class="gn">Garage B</span><span class="gr">★ 4.6 · 4.2 km · masked</span></div>
+        <div class="trow"><span class="lab"><b>Parts</b><small>Front brake pads + sensors</small><span class="tier">BRANDED · BOSCH</span></span><span class="val">AED 320</span></div>
+        <div class="trow"><span class="lab"><b>Labour</b><small>Fit, bed-in, road test</small></span><span class="val">AED 180</span></div>
+        <div class="trow"><span class="lab"><b>Warranty</b><small>Parts &amp; workmanship</small></span><span class="val">6 months</span></div>
+        <div class="trow total"><span class="lab"><b>Total</b><small>All-in, agreed up front</small></span><span class="val">AED 500</span></div>
+      </div>
+      <div class="anat-tags rv d1">
+        <div class="tag"><div class="ic">P</div><b>Parts + tier</b><span>OEM, branded or economy, named.</span></div>
+        <div class="tag"><div class="ic">L</div><b>Labour, split</b><span>The work, priced separately.</span></div>
+        <div class="tag"><div class="ic">W</div><b>Warranty</b><span>Cover stated, in writing.</span></div>
+        <div class="tag"><div class="ic">✓</div><b>One total</b><span>No surprise fees later.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section id="trust" class="gap">
+  <div class="wrap">
+    <p class="eyebrow rv">Why trust it</p>
+    <h2 class="rv">Built to stay honest.</h2>
+    <div class="trust-grid">
+      <div class="tcard rv"><div class="ic" style="background:var(--green-bg);color:var(--green)">✓</div><h3>Verified only</h3><p>Every garage checked before it can quote you.</p></div>
+      <div class="tcard rv d1"><div class="ic" style="background:var(--amber-bg);color:var(--amber-d)">⦿</div><h3>Masked bids</h3><p>Anonymous until you accept. Competition stays real.</p></div>
+      <div class="tcard rv d2"><div class="ic" style="background:var(--green-bg);color:var(--green)">★</div><h3>Real ratings</h3><p>Only completed-job customers can rate. No bought reviews.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE INDEX -->
+<section id="index">
+  <div class="wrap idx-grid">
+    <div class="rv">
+      <p class="eyebrow">UAE Repair Price Index</p>
+      <h2>Every job adds three real prices.</h2>
+      <p class="lead">A live picture of what repairs should cost. Free for drivers.</p>
+    </div>
+    <table class="rv d1" aria-label="Illustrative fair price ranges vs typical dealer for a mid-size SUV">
+      <thead><tr><th>Job · mid-size SUV</th><th>Fair range</th><th>Typical dealer</th></tr></thead>
+      <tbody>
+        <tr><td>Front brake pads</td><td class="fair">AED 380–520</td><td class="dealer">AED 900+</td></tr>
+        <tr><td>AC compressor</td><td class="fair">AED 1,400–1,900</td><td class="dealer">AED 3,200+</td></tr>
+        <tr><td>Fuel pump</td><td class="fair">AED 850–1,250</td><td class="dealer">AED 2,400+</td></tr>
+        <tr><td>Suspension bushes</td><td class="fair">AED 600–950</td><td class="dealer">AED 1,800+</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap rv">
+    <span class="mark" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span></span>
+    <h2>Stop guessing.<br>Start comparing.</h2>
+    <a class="btn btn-amber" href="#get" style="padding:16px 32px;font-size:16px">Get my 3 free quotes</a>
+    <p class="disclaimer">Product preview. The quote flow is an interactive demonstration using sample data; garage names, prices and ratings shown are illustrative. GARAAAJ is an independent UAE car-repair quote marketplace, not affiliated with or endorsed by any roadside-assistance organisation.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="fl"><span class="mark" aria-hidden="true"><span class="bars"><i></i><i></i><i></i></span></span> GAR<span style="color:var(--amber);font-weight:700">AAA</span>J · Dubai, UAE</span>
+    <span>Three honest quotes for every car repair</span>
+    <span>© 2026 · Working name</span>
+  </div>
+</footer>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <button class="x" onclick="closeBook()" aria-label="Close">✕</button>
+    <div id="mForm">
+      <h3 id="mTitle">Confirm booking</h3>
+      <p class="msub" id="mSub"></p>
+      <span class="f-label">Pick a slot · tomorrow</span>
+      <div class="chips" id="slots">
+        <button type="button" class="chip" aria-pressed="false">9–10</button>
+        <button type="button" class="chip" aria-pressed="false">11–12</button>
+        <button type="button" class="chip" aria-pressed="false">14–15</button>
+        <button type="button" class="chip" aria-pressed="false">17–18</button>
+      </div>
+      <button class="btn btn-amber" onclick="confirmBook()">Confirm</button>
+    </div>
+    <div class="ok" id="mOk">
+      <div class="tick">✓</div><h3>Booked</h3>
+      <p class="msub" id="mOkSub" style="margin-top:8px"></p>
+      <button class="btn btn-ink" onclick="closeBook()" style="margin-top:16px">Done</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* chips */
+document.querySelectorAll('.chips').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b)return;
+  if(g.id==='slots'){g.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');}
+  else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+}));
+
+/* reveal + one-shot animations */
+const io=new IntersectionObserver((es)=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');
+  if(en.target.id==='gap')countUp();
+  io.unobserve(en.target);}}),{threshold:.2});
+document.querySelectorAll('.rv,#rail,#gap').forEach(el=>io.observe(el));
+let counted=false;
+function countUp(){if(counted)return;counted=true;const el=document.getElementById('keptNum');let v=0;const target=7000;const t=setInterval(()=>{v+=350;if(v>=target){v=target;clearInterval(t);}el.textContent='AED '+v.toLocaleString();},22);}
+
+/* request -> quotes */
+const simForm=document.getElementById('simForm'),scan=document.getElementById('scan'),quotes=document.getElementById('quotes'),done=document.getElementById('done'),qList=document.getElementById('qList');
+let currentQuotes=[],acceptedIdx=null;
+function issueLabel(){const s=[...document.querySelectorAll('#issues .chip[aria-pressed="true"]')].map(c=>c.textContent);return s.length?s.join(', '):'General repair';}
+function genQuotes(){const base=300+Math.floor(Math.random()*520);
+  const mk=(n,r,km,tier,w,m,ps)=>{const p=Math.round(base*m/10)*10;return{n,r,km,tier,w,p,parts:Math.round(p*ps/10)*10,get lab(){return this.p-this.parts;}};};
+  return[mk('Garage A',4.8,(1+Math.random()*4).toFixed(1),'Branded','6-mo',1.25,.62),
+         mk('Garage B',4.6,(4+Math.random()*6).toFixed(1),'OEM','1-yr',1.85,.7),
+         mk('Garage C',4.3,(0.8+Math.random()*2).toFixed(1),'Economy','3-mo',1.0,.55)];}
+simForm.addEventListener('submit',e=>{e.preventDefault();
+  if(!document.getElementById('car').value||!document.getElementById('emirate').value)return;
+  simForm.style.display='none';scan.style.display='block';
+  const msgs=['Pinging rated garages…','3 garages reviewing…','Quotes coming in…'];let i=0;const st=document.getElementById('scanText');st.textContent=msgs[0];
+  const tk=setInterval(()=>{i++;if(i<msgs.length)st.textContent=msgs[i];},850);
+  setTimeout(()=>{clearInterval(tk);scan.style.display='none';currentQuotes=genQuotes();
+    const best=Math.min(...currentQuotes.map(q=>q.p));
+    qList.innerHTML=currentQuotes.map((q,idx)=>`
+      <div class="qcard ${q.p===best?'best':''}" style="transition-delay:${idx*.3}s">
+        <div><span class="gname">${q.n}</span>${q.p===best?'<span class="q-tag">BEST PRICE</span>':''}
+          <div class="gmeta">★ ${q.r} · ${q.km} km · ${q.tier} · ${q.w} warranty</div>
+          <div class="q-split">Parts AED ${q.parts} + Labour AED ${q.lab}</div>
+          <div><button class="q-accept" onclick="acceptQuote(${idx})">Accept</button></div></div>
+        <div class="price">AED ${q.p}</div></div>`).join('');
+    quotes.style.display='block';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.qcard').forEach(c=>c.classList.add('show'))));
+  },2500);
+});
+const realNames=['Desert Falcon Auto Garage','Al Noor Motors Workshop','Gear One Auto Care'];
+function acceptQuote(idx){acceptedIdx=idx;const q=currentQuotes[idx];const hi=Math.max(...currentQuotes.map(x=>x.p));
+  quotes.style.display='none';done.style.display='block';
+  document.getElementById('doneTitle').textContent=realNames[idx];
+  document.getElementById('doneSub').textContent=`★ ${q.r} · ${q.km} km · ${q.tier} parts · ${q.w} warranty`;
+  const s=hi-q.p;document.getElementById('doneSave').textContent=s>0?`You keep AED ${s} vs the highest quote`:'You chose the premium OEM option';}
+function resetSim(){quotes.style.display='none';done.style.display='none';simForm.style.display='block';
+  document.querySelectorAll('#issues .chip').forEach(c=>c.setAttribute('aria-pressed','false'));simForm.reset();
+  document.getElementById('get').scrollIntoView({behavior:'smooth',block:'center'});}
+
+/* booking */
+const modalBg=document.getElementById('modalBg');
+document.getElementById('bookBtn').addEventListener('click',()=>{const q=currentQuotes[acceptedIdx];
+  document.getElementById('mTitle').textContent='Book '+realNames[acceptedIdx];
+  document.getElementById('mSub').textContent=`${issueLabel()} · AED ${q.p} · ${q.w} warranty`;
+  document.getElementById('mForm').style.display='block';document.getElementById('mOk').style.display='none';
+  document.querySelectorAll('#slots .chip').forEach(c=>c.setAttribute('aria-pressed','false'));modalBg.classList.add('open');});
+function confirmBook(){const slot=document.querySelector('#slots .chip[aria-pressed="true"]');
+  if(!slot){const s=document.getElementById('slots');s.style.outline='2px solid var(--red)';setTimeout(()=>s.style.outline='',800);return;}
+  document.getElementById('mForm').style.display='none';document.getElementById('mOk').style.display='block';
+  document.getElementById('mOkSub').textContent=`${realNames[acceptedIdx]} · tomorrow ${slot.textContent}. We'll confirm by message. (Demo only.)`;}
+function closeBook(){modalBg.classList.remove('open');}
+modalBg.addEventListener('click',e=>{if(e.target===modalBg)closeBook();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBook();});
+</script>
+</body>
+</html>
