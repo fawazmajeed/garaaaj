@@ -1,0 +1,20 @@
+{
+  "name": "GARAAAJ — 3 quotes for any car repair",
+  "short_name": "GARAAAJ",
+  "description": "Compare three structured quotes from rated UAE garages before anyone touches your car. Parts, labour, tier and warranty, split out.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F5F2",
+  "theme_color": "#F2A21B",
+  "categories": ["automotive", "utilities", "shopping"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
